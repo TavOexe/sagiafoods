@@ -1,67 +1,78 @@
 ---
 import { Picture } from 'astro:assets';
 import { productos, fotoDe } from '../data/productos';
+
+const conFoto = productos.map((p) => ({ ...p, foto: fotoDe(p.slug) }));
+const destacados = conFoto.filter((p) => p.foto);
+const otros = conFoto.filter((p) => !p.foto);
 ---
 
 <section id="productos" class="section">
   <div class="container">
-    <header class="section-head" data-reveal>
-      <p class="eyebrow">Productos</p>
-      <h2>Frescos, limpios y listos para servir</h2>
+    <header class="section-head center" data-reveal>
+      <p class="eyebrow">Nuestros productos</p>
+      <h2>Frescos, limpios y <span class="marca">listos para servir</span></h2>
       <p class="section-lead">
-        Ensaladas, hojas verdes y hortalizas cultivadas en el Valle de Lurín con agua de fuente
-        propia, libres de pesticidas y empacadas en envases 100% reciclables. Mantener refrigerado.
+        Cultivados en el Valle de Lurín con agua de fuente propia, libres de pesticidas y empacados en
+        envases reciclables.
       </p>
     </header>
 
-    <ul class="pcards">
+    <ul class="feat-grid">
       {
-        productos.map((p, i) => {
-          const foto = fotoDe(p.slug);
-          const lado = i % 2 === 0 ? 'izquierda' : 'derecha';
-          return (
-            <li
-              class:list={['pcard', `tinta-${p.tinta}`, `desde-${lado}`]}
-              style={`--c: ${p.color}`}
-              data-reveal
-            >
-              <div class:list={['pcard-media', { 'sin-foto': !foto }]}>
-                {foto ? (
-                  <Picture
-                    src={foto}
-                    formats={['avif', 'webp']}
-                    widths={[320, 480, 640, 900]}
-                    sizes="(max-width: 760px) 80vw, 340px"
-                    alt={`${p.nombre} ${p.linea} de SagiaFoods`}
-                  />
-                ) : (
-                  <span class="pcard-mark" aria-hidden="true">
-                    {p.nombre}
-                  </span>
-                )}
-              </div>
-              <div class="pcard-body">
-                <span class="pcard-cat">
-                  {String(i + 1).padStart(2, '0')} · {p.categoria}
-                </span>
-                <h3>{p.nombre}</h3>
-                <p class="pcard-line">{p.linea}</p>
-                <p class="pcard-desc">{p.descripcion}</p>
-                <ul class="pcard-features">
-                  {p.caracteristicas.map((c) => (
-                    <li>{c}</li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          );
-        })
+        destacados.map((p, i) => (
+          <li
+            class:list={['feat-card', `tinta-${p.tinta}`, i % 2 === 0 ? 'desde-izquierda' : 'desde-derecha']}
+            style={`--c: ${p.color}; --i: ${i % 3}`}
+            data-reveal
+          >
+            <div class="feat-media">
+              <span class="feat-circle" aria-hidden="true" />
+              {p.foto && (
+                <Picture
+                  src={p.foto}
+                  formats={['avif', 'webp']}
+                  widths={[280, 420, 560, 760]}
+                  sizes="(max-width: 640px) 70vw, (max-width: 1024px) 40vw, 300px"
+                  alt={`Empaque de ${p.nombre} SagiaFoods`}
+                />
+              )}
+            </div>
+            <div class="feat-body">
+              <span class="feat-cat">{p.categoria}</span>
+              <h3>{p.nombre}</h3>
+              <p class="feat-line">{p.linea}</p>
+              <p class="feat-desc">{p.descripcion}</p>
+              <ul class="feat-features">
+                {p.caracteristicas.map((c) => (
+                  <li>{c}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
       }
     </ul>
 
-    <p class="product-cta" data-reveal>
-      ¿Necesitas volúmenes para tu negocio o un producto específico?
-      <a href="#contacto">Escríbenos →</a>
-    </p>
+    {
+      otros.length > 0 && (
+        <div class="mas-productos" data-reveal>
+          <h3>Más productos de la línea</h3>
+          <ul class="mas-grid">
+            {otros.map((p, i) => (
+              <li
+                class:list={['mas-card', `tinta-${p.tinta}`, i % 2 === 0 ? 'desde-izquierda' : 'desde-derecha']}
+                style={`--c: ${p.color}; --i: ${i}`}
+                data-reveal
+              >
+                <span class="feat-cat">{p.categoria}</span>
+                <strong>{p.nombre}</strong>
+                <span class="mas-line">{p.linea}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
   </div>
 </section>

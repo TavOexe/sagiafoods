@@ -15,6 +15,12 @@ export interface Producto {
   color: string;
   /** Color del texto sobre ese fondo (ya validado para contraste AA). */
   tinta: 'clara' | 'oscura';
+  /** Producto estrella: aparece en la portada (hero). Si hay varios, se muestran en carrusel. */
+  estrella?: boolean;
+  /** Texto corto para la portada. */
+  titular?: string;
+  /** Segunda línea del título en la portada (ej. "fresca del Valle de Lurín"). */
+  subtitulo?: string;
 }
 
 // Catálogo tomado de las etiquetas de los empaques.
@@ -58,6 +64,9 @@ export const productos: Producto[] = [
     caracteristicas: ['Fuente de hierro', 'Vitaminas y minerales', 'Bajo en calorías'],
     color: '#93552f',
     tinta: 'clara',
+    estrella: true,
+    subtitulo: 'fresca del Valle de Lurín',
+    titular: 'Hojas tiernas seleccionadas, lavadas y empacadas, listas para tus ensaladas y preparaciones.',
   },
   {
     slug: 'lechuga-crespa',
@@ -110,6 +119,9 @@ export const productos: Producto[] = [
     tinta: 'oscura',
   },
 ];
+
+// Para agregar el apio (u otro producto estrella): añade su ficha aquí con `estrella: true`
+// y guarda su foto en src/assets/images/productos/<slug>.png.
 
 // Busca automáticamente la foto de cada producto por su slug.
 const fotos = import.meta.glob<{ default: ImageMetadata }>(

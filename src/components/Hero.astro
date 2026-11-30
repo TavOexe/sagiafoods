@@ -1,44 +1,108 @@
 ---
 import { Picture } from 'astro:assets';
-import lechuga from '../assets/images/cultivos/cultivo-lechuga.jpg';
+import Hoja from './Hoja.astro';
+import { productos, fotoDe } from '../data/productos';
+
+const estrellas = productos
+  .filter((p) => p.estrella)
+  .map((p) => ({ ...p, foto: fotoDe(p.slug) }));
+const varios = estrellas.length > 1;
 ---
 
-<section id="inicio" class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow hero-anim" style="--d: 0">Hortalizas frescas · Lima, Perú</p>
-      <h1 class="hero-title">
-        <span class="line"><span style="--d: 1">Del Valle de Lurín</span></span>
-        <span class="line"><span style="--d: 2">a tu mesa, <em>listo</em></span></span>
-        <span class="line"><span style="--d: 3"><em>para usar.</em></span></span>
-      </h1>
-      <p class="hero-lead hero-anim" style="--d: 4">
-        Cultivamos y seleccionamos hortalizas en nuestras chacras, y nos encargamos de la limpieza,
-        el corte y el empaque. Ensaladas y hojas verdes frescas, con agua de fuente propia y libres
-        de pesticidas.
-      </p>
-      <div class="hero-actions hero-anim" style="--d: 5">
-        <a href="#productos" class="btn btn-primary">Ver productos</a>
-        <a href="#contacto" class="btn btn-ghost">Contáctanos</a>
-      </div>
-    </div>
-
-    <div class="hero-media">
-      <div class="hero-frame">
-        <Picture
-          src={lechuga}
-          formats={['avif', 'webp']}
-          widths={[480, 720, 960, 1280, 1620]}
-          sizes="(max-width: 900px) 100vw, 50vw"
-          alt="Surcos de lechugas verdes y moradas en una chacra del Valle de Lurín"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
-      <div class="hero-badge" aria-hidden="true">
-        <span class="hero-badge-dot"></span>
-        Cosecha fresca del Valle de Lurín
-      </div>
-    </div>
+<section id="inicio" class="hero" data-hero>
+  <div class="hero-bg" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <Hoja class="hoja-1" />
+    <Hoja class="hoja-2" />
+    <Hoja class="hoja-3" />
+    <Hoja class="hoja-4" />
   </div>
+
+  <div class="container hero-slides">
+    {
+      estrellas.map((p, i) => (
+        <article
+          class:list={['hero-slide', { activo: i === 0 }]}
+          aria-roledescription={varios ? 'diapositiva' : undefined}
+          aria-label={varios ? `${i + 1} de ${estrellas.length}` : undefined}
+          data-slide
+        >
+          <div class="hero-copy">
+            <p class="hero-badge a" style="--d: 0">
+              <span class="estrella" aria-hidden="true">★</span> Producto estrella
+            </p>
+            <h1 class="hero-title">
+              <span class="line"><span style="--d: 1">{p.nombre}</span></span>
+              <span class="line"><span style="--d: 2" class="hero-sub">{p.subtitulo ?? 'del Valle de Lurín'}</span></span>
+            </h1>
+            <p class="hero-lead a" style="--d: 3">{p.titular ?? p.descripcion}</p>
+            <ul class="hero-chips a" style="--d: 4">
+              {p.caracteristicas.map((c) => <li>{c}</li>)}
+            </ul>
+            <div class="hero-actions a" style="--d: 5">
+              <a href="#productos" class="btn btn-white">
+                Ver productos <span class="flecha" aria-hidden="true">→</span>
+              </a>
+              <a href="#contacto" class="btn btn-outline-light">Cotiza aquí</a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <span class="hero-circle" aria-hidden="true"></span>
+            {p.foto && (
+              <div class="hero-pack">
+                <Picture
+                  src={p.foto}
+                  formats={['avif', 'webp']}
+                  widths={[360, 540, 720, 960]}
+                  sizes="(max-width: 900px) 70vw, 460px"
+                  alt={`Empaque de ${p.nombre} SagiaFoods`}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : 'auto'}
+                />
+              </div>
+            )}
+            <p class="hero-sticker" aria-hidden="true">
+              <strong>100%</strong> libre de pesticidas
+            </p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  {
+    varios && (
+      <div class="hero-dots" role="tablist" aria-label="Productos estrella">
+        {estrellas.map((p, i) => (
+          <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-label={p.nombre} data-dot={i} />
+        ))}
+      </div>
+    )
+  }
+
+  <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40c240 40 480 40 720 0s480-40 720 0v40H0z" fill="currentColor" />
+  </svg>
 </section>
+
+<script>
+  // Carrusel automático solo si hay más de un producto estrella.
+  const slides = [...document.querySelectorAll<HTMLElement>('[data-slide]')];
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+  if (slides.length > 1) {
+    let actual = 0;
+    const ir = (n: number) => {
+      slides[actual].classList.remove('activo');
+      dots[actual]?.setAttribute('aria-selected', 'false');
+      actual = (n + slides.length) % slides.length;
+      slides[actual].classList.add('activo');
+      dots[actual]?.setAttribute('aria-selected', 'true');
+    };
+    dots.forEach((d, i) => d.addEventListener('click', () => ir(i)));
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => ir(actual + 1), 7000);
+    }
+  }
+</script>

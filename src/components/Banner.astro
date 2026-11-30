@@ -1,0 +1,27 @@
+---
+import { Picture } from 'astro:assets';
+import bowl from '../assets/images/ambiente/complete-mix-bowl.jpg';
+---
+
+<section class="banner-wrap" aria-labelledby="banner-titulo">
+  <div class="container">
+    <div class="banner" data-reveal>
+      <Picture
+        src={bowl}
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1376]}
+        sizes="(max-width: 1200px) 100vw, 1180px"
+        alt="Ensalada Complete Mix SagiaFoods servida en un bol junto a su empaque"
+        class="banner-img"
+      />
+      <div class="banner-copy">
+        <p class="eyebrow light">Del empaque al plato</p>
+        <h2 id="banner-titulo">Abre, sirve y disfruta.</h2>
+        <p>Nuestras ensaladas llegan lavadas y cortadas: solo agrega tu aderezo favorito.</p>
+        <a href="#contacto" class="btn btn-white">
+          Pide tu cotización <span class="flecha" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

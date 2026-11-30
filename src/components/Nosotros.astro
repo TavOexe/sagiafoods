@@ -1,0 +1,50 @@
+---
+const valores = [
+  {
+    titulo: 'Directo del campo',
+    texto: 'Trabajamos con nuestras chacras proveedoras del Valle de Lurín, sin intermediarios y con precios justos.',
+    icono: 'M12 21c4-3 7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 3 8 7 11zm0-8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z',
+  },
+  {
+    titulo: 'Proceso propio',
+    texto: 'Seleccionamos, lavamos, cortamos y empacamos cada producto en nuestra planta en Lima.',
+    icono: 'M4 7h16M4 12h16M4 17h10',
+  },
+  {
+    titulo: 'Atención 24/7',
+    texto: 'Estamos disponibles todos los días, con entregas rápidas y seguras en Lima y alrededores.',
+    icono: 'M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
+  },
+];
+---
+
+<section id="nosotros" class="section section-soft">
+  <div class="container nosotros-grid">
+    <div class="nosotros-copy" data-reveal>
+      <p class="eyebrow">Quiénes somos</p>
+      <h2>Hacemos que comer <span class="marca">verde</span> sea fácil</h2>
+      <p class="section-lead">
+        SagiaFoods es una empresa peruana que produce verduras y ensaladas empacadas. Nos encargamos
+        de todo el proceso: desde la chacra hasta el empaque, para que recibas un producto fresco,
+        limpio y listo para usar.
+      </p>
+    </div>
+    <ul class="valores">
+      {
+        valores.map((v, i) => (
+          <li class="valor" data-reveal style={`--i: ${i}`}>
+            <span class="valor-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26">
+                <path d={v.icono} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <h3>{v.titulo}</h3>
+              <p>{v.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

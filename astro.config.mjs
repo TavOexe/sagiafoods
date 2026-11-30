@@ -6,19 +6,34 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://sagiafoods.pe',
   integrations: [sitemap()],
-  // Fuente instalada como paquete npm (@fontsource-variable): Astro la sirve desde el propio dominio,
+  // Fuentes instaladas como paquetes npm (@fontsource-variable): Astro las sirve desde el propio dominio,
   // sin depender de Google Fonts ni de la red durante el build.
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Plus Jakarta Sans',
+      name: 'Bricolage Grotesque',
+      cssVariable: '--font-display',
+      fallbacks: ['system-ui', 'sans-serif'],
+      options: {
+        variants: [
+          {
+            src: ['@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2'],
+            weight: '200 800',
+            style: 'normal',
+          },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'DM Sans',
       cssVariable: '--font-sans',
       fallbacks: ['system-ui', 'sans-serif'],
       options: {
         variants: [
           {
-            src: ['@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2'],
-            weight: '200 800',
+            src: ['@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2'],
+            weight: '100 1000',
             style: 'normal',
           },
         ],

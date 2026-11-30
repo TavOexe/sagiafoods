@@ -1,0 +1,42 @@
+---
+import { Picture } from 'astro:assets';
+import lechuga from '../assets/images/cultivos/cultivo-lechuga.jpg';
+import cebolla from '../assets/images/cultivos/cultivo-cebolla.jpg';
+import tomate from '../assets/images/cultivos/cultivo-tomate.jpg';
+import pimiento from '../assets/images/cultivos/cultivo-pimiento.jpg';
+import papa from '../assets/images/cultivos/cultivo-papa.jpg';
+
+const fotos = [
+  { src: lechuga, alt: 'Cultivo de lechuga' },
+  { src: tomate, alt: 'Invernadero de tomates' },
+  { src: cebolla, alt: 'Cultivo de cebolla' },
+  { src: pimiento, alt: 'Cultivo de pimiento' },
+  { src: papa, alt: 'Cultivo de papa' },
+];
+// Duplicadas para que la tira corra sin cortes.
+const tira = [...fotos, ...fotos];
+---
+
+<section class="chacras" aria-labelledby="chacras-titulo">
+  <div class="container chacras-head" data-reveal>
+    <p class="eyebrow">Nuestras chacras</p>
+    <h2 id="chacras-titulo">Todo empieza en el campo</h2>
+  </div>
+  <div class="chacras-strip">
+    <ul class="chacras-track">
+      {
+        tira.map((f, i) => (
+          <li aria-hidden={i >= fotos.length ? 'true' : undefined}>
+            <Picture
+              src={f.src}
+              formats={['avif', 'webp']}
+              widths={[360, 540, 720]}
+              sizes="360px"
+              alt={i >= fotos.length ? '' : f.alt}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

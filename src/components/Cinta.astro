@@ -1,0 +1,20 @@
+---
+import { sellos } from '../data/site';
+// Se repite para que la cinta corra sin cortes.
+const items = [...sellos, ...sellos];
+---
+
+<section class="cinta" aria-label="Lo que garantizamos">
+  <ul class="sr-only">
+    {sellos.map((s) => <li>{s}</li>)}
+  </ul>
+  <div class="cinta-track" aria-hidden="true">
+    {
+      items.map((s) => (
+        <span class="cinta-item">
+          {s} <span class="cinta-sep">✦</span>
+        </span>
+      ))
+    }
+  </div>
+</section>

@@ -4,24 +4,19 @@ import logo from '../assets/images/logo.png';
 
 const enlaces = [
   { href: '#productos', texto: 'Productos' },
+  { href: '#nosotros', texto: 'Nosotros' },
   { href: '#proceso', texto: 'Proceso' },
-  { href: '#origen', texto: 'Origen' },
+  { href: '#contacto', texto: 'Contacto' },
 ];
 ---
 
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a href="#inicio" class="brand" aria-label="SagiaFoods Perú, ir al inicio">
-      <Image src={logo} alt="SagiaFoods" width={124} loading="eager" />
+      <Image src={logo} alt="SagiaFoods" width={132} loading="eager" />
     </a>
 
-    <button
-      class="menu-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="nav-principal"
-      data-menu-toggle
-    >
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" data-menu-toggle>
       <span class="sr-only">Abrir menú</span>
       <span class="menu-icon" aria-hidden="true"></span>
     </button>
@@ -30,7 +25,7 @@ const enlaces = [
       <ul>
         {enlaces.map((e) => <li><a href={e.href}>{e.texto}</a></li>)}
       </ul>
-      <a href="#contacto" class="btn btn-primary btn-sm">Contáctanos</a>
+      <a href="#contacto" class="btn btn-red btn-sm">Cotiza aquí</a>
     </nav>
   </div>
 </header>
@@ -44,7 +39,6 @@ const enlaces = [
     header?.classList.remove('menu-abierto');
     toggle?.setAttribute('aria-expanded', 'false');
   }
-
   toggle?.addEventListener('click', () => {
     const abierto = header?.classList.toggle('menu-abierto') ?? false;
     toggle.setAttribute('aria-expanded', String(abierto));
@@ -55,8 +49,6 @@ const enlaces = [
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') cerrar();
   });
-
-  // Sombra suave en la cabecera al hacer scroll.
   const marcar = () => header?.classList.toggle('con-scroll', window.scrollY > 8);
   marcar();
   window.addEventListener('scroll', marcar, { passive: true });

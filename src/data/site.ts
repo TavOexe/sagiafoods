@@ -2,9 +2,9 @@
 export const site = {
   name: 'SagiaFoods Perú',
   url: 'https://sagiafoods.pe',
-  title: 'SagiaFoods Perú | Ensaladas y hortalizas frescas empacadas del Valle de Lurín',
+  title: 'SagiaFoods Perú | Espinaca, ensaladas y verduras frescas empacadas del Valle de Lurín',
   description:
-    'Ensaladas, hojas verdes y hortalizas frescas del Valle de Lurín: lavadas, cortadas y empacadas en Lima. Con agua de fuente propia y libres de pesticidas. Escríbenos.',
+    'Espinaca, ensaladas listas y verduras frescas del Valle de Lurín: seleccionadas, lavadas, cortadas y empacadas en Lima. Libres de pesticidas. Pide tu cotización.',
   email: 'sagia@sagiafoods.com',
   phone: '+51 955 260 181',
   phoneHref: 'tel:+51955260181',
@@ -34,4 +34,6 @@ export const sellos = [
   'Agua de fuente propia',
   'Libre de pesticidas',
   'Envase 100% reciclable',
+  'Listo para servir',
+  'Entregas en Lima',
 ];

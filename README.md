@@ -27,7 +27,8 @@ src/
   assets/images/
     cultivos/           # fotos de las chacras
     productos/          # fotos de producto: <slug>.png (ver LEEME.md dentro)
-  components/           # Header, Hero, Sellos, Productos, Proceso, Origen, Contacto, Footer
+    ambiente/           # fotos de ambiente (banner)
+  components/           # Header, Hero, Cinta, Productos, Banner, Nosotros, Proceso, Chacras, Contacto, Footer
   layouts/BaseLayout.astro  # <head>: SEO, Open Graph, datos estructurados (schema.org)
   pages/index.astro
   styles/global.css
@@ -36,8 +37,9 @@ src/
 ### Fotos de productos
 
 Guarda cada foto en `src/assets/images/productos/` con el nombre del producto (`espinaca.png`,
-`tomate-cherry.png`, …; la lista completa está en `LEEME.md` de esa carpeta). La web la detecta sola y
-genera AVIF/WebP en varios tamaños. Si falta una foto, la card se muestra sin imagen.
+`tomate-cherry.png`, …; la lista completa está en `LEEME.md` de esa carpeta), idealmente como PNG con
+fondo transparente. La web la detecta sola y genera AVIF/WebP en varios tamaños. El producto estrella
+de la portada se marca con `estrella: true` en `src/data/productos.ts`.
 
 ### Formulario de contacto
 

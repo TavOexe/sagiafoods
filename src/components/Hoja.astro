@@ -1,0 +1,13 @@
+---
+// Hoja decorativa (SVG) para las animaciones.
+interface Props {
+  class?: string;
+  style?: string;
+}
+const { class: clase, style } = Astro.props;
+---
+
+<svg class:list={['hoja', clase]} style={style} viewBox="0 0 64 64" aria-hidden="true">
+  <path d="M8 56C8 28 26 8 58 6c-2 30-22 50-50 50z" fill="currentColor" />
+  <path d="M10 54C24 40 36 28 52 12" fill="none" stroke="rgb(255 255 255 / 0.45)" stroke-width="2" stroke-linecap="round" />
+</svg>

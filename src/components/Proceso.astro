@@ -1,40 +1,45 @@
 ---
 const pasos = [
   {
-    titulo: 'Cultivo y selección',
-    texto: 'Cosechamos en chacras del Valle de Lurín, regadas con agua de fuente propia, y seleccionamos lo mejor de cada campaña.',
+    titulo: 'Cosecha',
+    texto: 'Cosechamos en chacras del Valle de Lurín regadas con agua de fuente propia y seleccionamos lo mejor.',
+    icono: 'M12 21V11m0 0C12 7 9 4 5 4c0 4 3 7 7 7zm0 0c0-4 3-7 7-7 0 4-3 7-7 7z',
   },
   {
     titulo: 'Limpieza',
     texto: 'Lavamos y limpiamos cada hortaliza con cuidado antes de procesarla.',
+    icono: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',
   },
   {
     titulo: 'Corte',
-    texto: 'Cortamos y preparamos las hojas y mezclas para que lleguen listas para usar.',
+    texto: 'Cortamos y preparamos hojas y mezclas para que lleguen listas para usar.',
+    icono: 'M6 3l6 9m0 0l6-9m-6 9v9M8 21h8',
   },
   {
     titulo: 'Empaque',
     texto: 'Empacamos en envases 100% reciclables, hechos con material reciclado post consumo.',
+    icono: 'M4 8l8-4 8 4-8 4-8-4zm0 0v8l8 4 8-4V8M12 12v8',
   },
 ];
 ---
 
-<section id="proceso" class="section section-alt">
+<section id="proceso" class="section">
   <div class="container">
-    <header class="section-head" data-reveal>
-      <p class="eyebrow">Nuestro proceso</p>
-      <h2>Todo el proceso, en un solo lugar</h2>
-      <p class="section-lead">
-        Trabajamos directo con nuestras chacras, sin intermediarios. Así cuidamos la frescura y
-        mantenemos precios justos.
-      </p>
+    <header class="section-head center" data-reveal>
+      <p class="eyebrow">Cómo se crea</p>
+      <h2>De la chacra a tu mesa en <span class="marca">4 pasos</span></h2>
     </header>
 
     <ol class="steps">
       {
         pasos.map((paso, i) => (
           <li class="step" data-reveal style={`--i: ${i}`}>
-            <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="step-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30">
+                <path d={paso.icono} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="step-num">Paso {i + 1}</span>
             <h3>{paso.titulo}</h3>
             <p>{paso.texto}</p>
           </li>
