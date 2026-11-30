@@ -5,6 +5,8 @@ import sitemap from '@astrojs/sitemap';
 // Dominio propio (public/CNAME): se sirve desde la raíz, por eso no hay `base`.
 export default defineConfig({
   site: 'https://sagiafoods.pe',
+  // URLs con barra final (/productos/espinaca/): así las sirve GitHub Pages y así quedan los canonical.
+  trailingSlash: 'always',
   integrations: [sitemap()],
   // Fuentes instaladas como paquetes npm (@fontsource-variable): Astro las sirve desde el propio dominio,
   // sin depender de Google Fonts ni de la red durante el build.

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductoCard from '../components/ProductoCard.astro';
+import { productos, fotoDe } from '../data/productos';
+
+const sugeridos = productos.filter((p) => fotoDe(p.slug)).slice(0, 3);
+---
+
+<BaseLayout title="Página no encontrada | Sagia Foods" description="La página que buscas no existe. Mira nuestras verduras, hortalizas y ensaladas frescas con delivery a domicilio en Lima.">
+  <section class="page-hero">
+    <div class="container" data-reveal>
+      <p class="eyebrow">Error 404</p>
+      <h1>Esta página se fue a la <span class="marca">chacra</span></h1>
+      <p class="section-lead">No encontramos lo que buscabas, pero tenemos verduras frescas esperándote.</p>
+      <div class="hero-actions">
+        <a href="/" class="btn btn-red">Ir al inicio</a>
+        <a href="/productos/" class="btn btn-ghost-ink" style="--linea: var(--line); --tinta: var(--ink)">Ver productos</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <ul class="feat-grid">
+        {sugeridos.map((p, i) => <ProductoCard producto={p} index={i} compacta />)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

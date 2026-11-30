@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ProductoCard from '../components/ProductoCard.astro';
+import Faq from '../components/Faq.astro';
+import Contacto from '../components/Contacto.astro';
+import { productos } from '../data/productos';
+import { site } from '../data/site';
+
+const url = new URL('/delivery-de-verduras-lima/', site.url).href;
+const wa = site.whatsapp
+  ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola Sagia Foods, quiero hacer un pedido de verduras a domicilio.')}`
+  : '';
+
+const pasos = [
+  { titulo: 'Elige tus productos', texto: 'Espinaca, lechugas, ensaladas listas, bastones de apio, zanahoria y más hortalizas.' },
+  { titulo: 'Haz tu pedido', texto: `Escríbenos por WhatsApp, llámanos al ${site.phone} o usa el formulario de esta página.` },
+  { titulo: 'Recíbelo en casa', texto: 'Coordinamos la entrega y te llevamos tus verduras frescas a domicilio en Lima.' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Delivery de verduras a domicilio en Lima',
+    serviceType: 'Delivery de verduras y hortalizas',
+    url,
+    provider: { '@id': `${site.url}/#empresa` },
+    areaServed: { '@type': 'City', name: 'Lima' },
+    hoursAvailable: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Delivery de verduras en Lima', item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Delivery de verduras a domicilio en Lima | Sagia Foods"
+  description="Delivery de verduras, hortalizas y ensaladas frescas a domicilio en Lima: espinaca, lechugas, bastones de apio, zanahoria y más. Pide por WhatsApp."
+  schema={schema}
+>
+  <Breadcrumbs items={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Delivery de verduras en Lima' }]} />
+
+  <section class="page-hero page-hero-green">
+    <div class="container" data-reveal>
+      <p class="eyebrow light">Delivery</p>
+      <h1>Delivery de verduras a domicilio en Lima</h1>
+      <p class="section-lead">
+        Pide verduras, hortalizas y ensaladas frescas de Sagia Foods y recíbelas en tu casa o negocio
+        en Lima y alrededores. Llegan lavadas, empacadas y listas para usar.
+      </p>
+      <div class="hero-actions">
+        {wa && <a class="btn btn-white" href={wa} target="_blank" rel="noopener">Pedir por WhatsApp</a>}
+        <a class="btn btn-outline-light" href="#contacto">Escribir un mensaje</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <header class="section-head center" data-reveal>
+        <p class="eyebrow">Cómo funciona</p>
+        <h2>Tus verduras a domicilio en <span class="marca">3 pasos</span></h2>
+      </header>
+      <ol class="steps steps-3">
+        {
+          pasos.map((paso, i) => (
+            <li class="step" data-reveal style={`--i: ${i}`}>
+              <span class="step-icono step-icono-num" aria-hidden="true">{i + 1}</span>
+              <h3>{paso.titulo}</h3>
+              <p>{paso.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">Qué puedes pedir</p>
+        <h2>Verduras y hortalizas frescas</h2>
+      </header>
+      <ul class="feat-grid">
+        {productos.map((p, i) => <ProductoCard producto={p} index={i} compacta />)}
+      </ul>
+    </div>
+  </section>
+
+  <Faq titulo="Preguntas sobre el delivery" />
+  <Contacto />
+</BaseLayout>

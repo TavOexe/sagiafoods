@@ -1,30 +1,46 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsApp from '../components/WhatsApp.astro';
 import { site } from '../data/site';
-import { productos } from '../data/productos';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Ruta absoluta de la imagen para redes (por defecto /og-image.jpg). */
+  image?: string;
+  imageAlt?: string;
+  /** Datos estructurados adicionales de la página (schema.org). */
+  schema?: Record<string, unknown>[];
 }
 
-const { title = site.title, description = site.description } = Astro.props;
+const {
+  title = site.title,
+  description = site.description,
+  image = '/og-image.jpg',
+  imageAlt = 'Espinaca SagiaFoods, cultivada en el Valle de Lurín',
+  schema = [],
+} = Astro.props;
+
+const es404 = Astro.url.pathname.startsWith('/404');
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og-image.jpg', Astro.site);
+const ogImage = new URL(image, Astro.site);
 const logoUrl = new URL('/apple-touch-icon.png', Astro.site);
 
-// Datos estructurados (schema.org) para que Google entienda quién es la empresa, dónde está y qué vende.
-const jsonLd = {
+// Datos de la empresa y del sitio, presentes en todas las páginas.
+const empresa = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   '@id': `${site.url}/#empresa`,
   name: site.name,
-  url: site.url,
+  alternateName: site.alternateName,
+  url: `${site.url}/`,
   logo: logoUrl.href,
-  image: ogImage.href,
-  description,
+  image: new URL('/og-image.jpg', Astro.site).href,
+  description: site.description,
   email: site.email,
   telephone: site.phone.replace(/\s/g, ''),
   address: {
@@ -34,23 +50,32 @@ const jsonLd = {
     addressRegion: site.address.city,
     addressCountry: site.address.country,
   },
-  areaServed: { '@type': 'City', name: 'Lima' },
+  areaServed: [
+    { '@type': 'City', name: 'Lima' },
+    { '@type': 'AdministrativeArea', name: 'Lima Metropolitana' },
+  ],
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     opens: '00:00',
     closes: '23:59',
   },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Productos SagiaFoods',
-    itemListElement: productos.map((p) => ({
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Product', name: p.nombre, description: p.descripcion, category: p.categoria },
-    })),
-  },
+  knowsAbout: ['verduras', 'hortalizas', 'ensaladas', 'delivery de verduras a domicilio'],
   ...(site.social.length ? { sameAs: site.social.map((s) => s.url) } : {}),
 };
+
+const sitio = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#sitio`,
+  name: 'Sagia Foods',
+  alternateName: site.alternateName,
+  url: `${site.url}/`,
+  inLanguage: 'es-PE',
+  publisher: { '@id': `${site.url}/#empresa` },
+};
+
+const jsonLd = [empresa, sitio, ...schema];
 ---
 
 <!doctype html>
@@ -60,9 +85,10 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow" />
+    {!es404 && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={es404 ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#13703b" />
+    {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification} />}
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -70,14 +96,12 @@ const jsonLd = {
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content="Sagia Foods" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Espinaca SagiaFoods, cultivada en el Valle de Lurín" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -92,7 +116,12 @@ const jsonLd = {
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <slot />
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsApp />
 
     <script>
       // Aparición suave de secciones al hacer scroll. Respeta "reducir movimiento".

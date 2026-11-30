@@ -1,15 +1,17 @@
 ---
 import { Picture } from 'astro:assets';
 import Hoja from './Hoja.astro';
-import { productos, fotoDe } from '../data/productos';
+import { productos, fotoDe, urlDe } from '../data/productos';
 
+// Solo se muestran en portada los productos estrella que ya tienen foto.
 const estrellas = productos
   .filter((p) => p.estrella)
-  .map((p) => ({ ...p, foto: fotoDe(p.slug) }));
+  .map((p) => ({ ...p, foto: fotoDe(p.slug) }))
+  .filter((p) => p.foto);
 const varios = estrellas.length > 1;
 ---
 
-<section id="inicio" class="hero" data-hero>
+<section id="inicio" class="hero" data-hero aria-labelledby="titulo-principal">
   <div class="hero-bg" aria-hidden="true">
     <span class="blob blob-1"></span>
     <span class="blob blob-2"></span>
@@ -17,6 +19,12 @@ const varios = estrellas.length > 1;
     <Hoja class="hoja-2" />
     <Hoja class="hoja-3" />
     <Hoja class="hoja-4" />
+  </div>
+
+  <div class="container hero-top">
+    <h1 id="titulo-principal" class="hero-h1 a" style="--d: 0">
+      Sagia Foods · Verduras y hortalizas frescas con delivery a domicilio en Lima
+    </h1>
   </div>
 
   <div class="container hero-slides">
@@ -32,19 +40,19 @@ const varios = estrellas.length > 1;
             <p class="hero-badge a" style="--d: 0">
               <span class="estrella" aria-hidden="true">★</span> Producto estrella
             </p>
-            <h1 class="hero-title">
-              <span class="line"><span style="--d: 1">{p.nombre}</span></span>
+            <p class="hero-title">
+              <span class="line"><span style="--d: 1">{p.nombre}</span></span>{' '}
               <span class="line"><span style="--d: 2" class="hero-sub">{p.subtitulo ?? 'del Valle de Lurín'}</span></span>
-            </h1>
+            </p>
             <p class="hero-lead a" style="--d: 3">{p.titular ?? p.descripcion}</p>
             <ul class="hero-chips a" style="--d: 4">
               {p.caracteristicas.map((c) => <li>{c}</li>)}
             </ul>
             <div class="hero-actions a" style="--d: 5">
-              <a href="#productos" class="btn btn-white">
-                Ver productos <span class="flecha" aria-hidden="true">→</span>
+              <a href={urlDe(p.slug)} class="btn btn-white">
+                Ver {p.nombre.toLowerCase()} <span class="flecha" aria-hidden="true">→</span>
               </a>
-              <a href="#contacto" class="btn btn-outline-light">Cotiza aquí</a>
+              <a href="/productos/" class="btn btn-outline-light">Todos los productos</a>
             </div>
           </div>
 

@@ -1,0 +1,132 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductoCard from '../../components/ProductoCard.astro';
+import DeliveryCta from '../../components/DeliveryCta.astro';
+import { productos, fotoDe, urlDe, type Producto } from '../../data/productos';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return productos.map((p) => ({ params: { slug: p.slug }, props: { producto: p } }));
+}
+
+const { producto: p } = Astro.props as { producto: Producto };
+const foto = fotoDe(p.slug);
+const url = new URL(urlDe(p.slug), site.url).href;
+
+const origen = p.sellosLurin
+  ? 'Cultivado en el Valle de Lurín con agua de fuente propia y libre de pesticidas.'
+  : 'Seleccionado, lavado y empacado por Sagia Foods en Lima.';
+
+const title = `${p.busqueda} a domicilio en Lima | Sagia Foods`;
+const description = p.meta;
+
+// Relacionados: primero la misma categoría.
+const relacionados = [
+  ...productos.filter((x) => x.slug !== p.slug && x.categoria === p.categoria),
+  ...productos.filter((x) => x.slug !== p.slug && x.categoria !== p.categoria),
+].slice(0, 3);
+
+const wa = site.whatsapp
+  ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hola Sagia Foods, quiero pedir ${p.nombre}.`)}`
+  : '';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.nombre,
+    description: `${p.descripcion} ${origen}`,
+    category: p.categoria,
+    url,
+    brand: { '@type': 'Brand', name: 'Sagia Foods' },
+    manufacturer: { '@id': `${site.url}/#empresa` },
+    ...(foto ? { image: new URL(foto.src, site.url).href } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Productos', item: `${site.url}/productos/` },
+      { '@type': 'ListItem', position: 3, name: p.nombre, item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema} imageAlt={`${p.nombre} Sagia Foods`}>
+  <Breadcrumbs items={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Productos', url: '/productos/' }, { nombre: p.nombre }]} />
+
+  <section class:list={['prod-hero', `tinta-${p.tinta}`]} style={`--c: ${p.color}`}>
+    <div class="container prod-hero-grid">
+      <div class:list={['prod-media', { 'sin-foto': !foto }]}>
+        <span class="feat-circle" aria-hidden="true"></span>
+        {
+          foto ? (
+            <Picture
+              src={foto}
+              formats={['avif', 'webp']}
+              widths={[360, 540, 720, 960]}
+              sizes="(max-width: 900px) 80vw, 460px"
+              alt={`Empaque de ${p.nombre} Sagia Foods`}
+              loading="eager"
+              fetchpriority="high"
+            />
+          ) : (
+            <span class="feat-mark" aria-hidden="true">{p.nombre}</span>
+          )
+        }
+      </div>
+      <div class="prod-copy">
+        <p class="feat-cat a" style="--d: 0">{p.categoria}</p>
+        <h1 class="a" style="--d: 1">{p.nombre}</h1>
+        {p.linea && <p class="prod-line a" style="--d: 2">{p.linea}</p>}
+        <p class="prod-desc a" style="--d: 3">{p.descripcion} {origen}</p>
+        <ul class="feat-features a" style="--d: 4">
+          {p.caracteristicas.map((c) => <li>{c}</li>)}
+        </ul>
+        <div class="hero-actions a" style="--d: 5">
+          {wa && <a class="btn btn-red" href={wa} target="_blank" rel="noopener">Pedir por WhatsApp</a>}
+          <a class="btn btn-ghost-ink" href="/#contacto">Escríbenos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prod-info">
+      <div data-reveal>
+        <h2>Sobre {p.nombre}</h2>
+        <p>{`${p.nombre} de Sagia Foods. ${p.descripcion} ${origen} Lo seleccionamos, lavamos y empacamos para que llegue fresco y listo para usar.`}</p>
+        <p>
+          {`Pide ${p.nombre.toLowerCase()} con delivery a domicilio en Lima y alrededores. Atendemos las 24 horas, los 7 días de la semana, por WhatsApp, teléfono (${site.phone}) o correo (${site.email}).`}
+        </p>
+      </div>
+      {
+        p.sellosLurin && (
+          <ul class="prod-sellos" data-reveal>
+            <li>Cultivado en el Valle de Lurín</li>
+            <li>Agua de fuente propia</li>
+            <li>Libre de pesticidas</li>
+            <li>Envase reciclable</li>
+          </ul>
+        )
+      }
+    </div>
+  </section>
+
+  <DeliveryCta />
+
+  <section class="section">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <h2>También te puede interesar</h2>
+      </header>
+      <ul class="feat-grid">
+        {relacionados.map((r, i) => <ProductoCard producto={r} index={i} compacta />)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,13 +1,19 @@
 // Datos de la empresa: cámbialos aquí y se actualizan en toda la web (contenido, SEO y datos estructurados).
 export const site = {
   name: 'SagiaFoods Perú',
+  /** Otras formas en que la gente escribe la marca (ayuda a Google a reconocerla). */
+  alternateName: ['Sagia Foods', 'SagiaFoods', 'Sagia Foods Perú'],
   url: 'https://sagiafoods.pe',
-  title: 'SagiaFoods Perú | Espinaca, ensaladas y verduras frescas empacadas del Valle de Lurín',
+  title: 'Sagia Foods | Verduras y hortalizas con delivery en Lima',
   description:
-    'Espinaca, ensaladas listas y verduras frescas del Valle de Lurín: seleccionadas, lavadas, cortadas y empacadas en Lima. Libres de pesticidas. Pide tu cotización.',
+    'Sagia Foods: espinaca, ensaladas, bastones de apio, zanahoria y hortalizas frescas del Valle de Lurín, lavadas y empacadas. Delivery a domicilio en Lima.',
   email: 'sagia@sagiafoods.com',
   phone: '+51 955 260 181',
   phoneHref: 'tel:+51955260181',
+  // WhatsApp para pedidos (solo dígitos, con código de país). Déjalo vacío si el número no usa WhatsApp.
+  whatsapp: '51955260181',
+  // Código de verificación de Google Search Console (método "etiqueta HTML"): pega solo el valor de content="...".
+  googleSiteVerification: '',
   address: {
     street: 'Av. 7 de Junio 534, Nueva Esperanza',
     district: 'Villa María del Triunfo',

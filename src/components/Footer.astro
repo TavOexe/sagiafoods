@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/images/logo.png';
 import { site } from '../data/site';
+import { productos, urlDe } from '../data/productos';
 
 const anio = new Date().getFullYear();
 ---
@@ -10,17 +11,27 @@ const anio = new Date().getFullYear();
   <div class="container footer-inner">
     <div class="footer-brand">
       <Image src={logo} alt="SagiaFoods" width={120} />
-      <p>Verduras y ensaladas frescas del Valle de Lurín, listas para usar.</p>
+      <p>Sagia Foods: verduras, hortalizas y ensaladas frescas del Valle de Lurín, con delivery a domicilio en Lima.</p>
     </div>
-    <nav aria-label="Pie de página">
+    <nav aria-label="Productos">
+      <p class="footer-title">Productos</p>
       <ul class="footer-links">
-        <li><a href="#productos">Productos</a></li>
-        <li><a href="#nosotros">Nosotros</a></li>
-        <li><a href="#proceso">Proceso</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+        {productos.map((p) => <li><a href={urlDe(p.slug)}>{p.nombre}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Pie de página">
+      <p class="footer-title">Sagia Foods</p>
+      <ul class="footer-links">
+        <li><a href="/productos/">Todos los productos</a></li>
+        <li><a href="/delivery-de-verduras-lima/">Delivery de verduras en Lima</a></li>
+        <li><a href="/#nosotros">Quiénes somos</a></li>
+        <li><a href="/#proceso">Cómo se crea</a></li>
+        <li><a href="/#preguntas">Preguntas frecuentes</a></li>
+        <li><a href="/#contacto">Contacto</a></li>
       </ul>
     </nav>
     <address class="footer-contact">
+      <p class="footer-title">Contacto</p>
       <a href={`mailto:${site.email}`}>{site.email}</a>
       <a href={site.phoneHref}>{site.phone}</a>
       <span>{site.address.district}, Lima</span>

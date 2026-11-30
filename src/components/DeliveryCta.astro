@@ -1,0 +1,32 @@
+---
+import { site } from '../data/site';
+const texto = encodeURIComponent('Hola Sagia Foods, quiero hacer un pedido de verduras.');
+---
+
+<section class="delivery-cta" aria-labelledby="delivery-cta-titulo">
+  <div class="container delivery-cta-inner" data-reveal>
+    <div class="delivery-cta-icon" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="56" height="56">
+        <path d="M4 12h24v20H4zM28 20h9l7 7v5H28z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+        <circle cx="12" cy="35" r="4" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+        <circle cx="36" cy="35" r="4" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+      </svg>
+    </div>
+    <div class="delivery-cta-copy">
+      <h2 id="delivery-cta-titulo">Verduras frescas a domicilio en Lima</h2>
+      <p>Pide tus verduras, hortalizas y ensaladas y te las llevamos a tu casa o negocio.</p>
+    </div>
+    <div class="delivery-cta-actions">
+      {
+        site.whatsapp && (
+          <a class="btn btn-white" href={`https://wa.me/${site.whatsapp}?text=${texto}`} target="_blank" rel="noopener">
+            Pedir por WhatsApp
+          </a>
+        )
+      }
+      <a class="btn btn-outline-light" href="/delivery-de-verduras-lima/">
+        Cómo funciona el delivery <span class="flecha" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

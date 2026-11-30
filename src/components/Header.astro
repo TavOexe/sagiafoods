@@ -3,16 +3,17 @@ import { Image } from 'astro:assets';
 import logo from '../assets/images/logo.png';
 
 const enlaces = [
-  { href: '#productos', texto: 'Productos' },
-  { href: '#nosotros', texto: 'Nosotros' },
-  { href: '#proceso', texto: 'Proceso' },
-  { href: '#contacto', texto: 'Contacto' },
+  { href: '/productos/', texto: 'Productos' },
+  { href: '/delivery-de-verduras-lima/', texto: 'Delivery' },
+  { href: '/#nosotros', texto: 'Nosotros' },
+  { href: '/#contacto', texto: 'Contacto' },
 ];
+const actual = Astro.url.pathname;
 ---
 
 <header class="site-header" data-header>
   <div class="container header-inner">
-    <a href="#inicio" class="brand" aria-label="SagiaFoods Perú, ir al inicio">
+    <a href="/" class="brand" aria-label="Sagia Foods, ir al inicio">
       <Image src={logo} alt="SagiaFoods" width={132} loading="eager" />
     </a>
 
@@ -23,9 +24,17 @@ const enlaces = [
 
     <nav id="nav-principal" class="site-nav" aria-label="Principal" data-nav>
       <ul>
-        {enlaces.map((e) => <li><a href={e.href}>{e.texto}</a></li>)}
+        {
+          enlaces.map((e) => (
+            <li>
+              <a href={e.href} aria-current={actual === e.href ? 'page' : undefined}>
+                {e.texto}
+              </a>
+            </li>
+          ))
+        }
       </ul>
-      <a href="#contacto" class="btn btn-red btn-sm">Cotiza aquí</a>
+      <a href="/#contacto" class="btn btn-red btn-sm">Haz tu pedido</a>
     </nav>
   </div>
 </header>

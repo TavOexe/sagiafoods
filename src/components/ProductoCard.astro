@@ -1,0 +1,51 @@
+---
+import { Picture } from 'astro:assets';
+import { type Producto, fotoDe, urlDe } from '../data/productos';
+
+interface Props {
+  producto: Producto;
+  index?: number;
+  compacta?: boolean;
+}
+const { producto: p, index = 0, compacta = false } = Astro.props;
+const foto = fotoDe(p.slug);
+---
+
+<li
+  class:list={['feat-card', `tinta-${p.tinta}`, index % 2 === 0 ? 'desde-izquierda' : 'desde-derecha', { compacta }]}
+  style={`--c: ${p.color}; --i: ${index % 3}`}
+  data-reveal
+>
+  <div class:list={['feat-media', { 'sin-foto': !foto }]}>
+    <span class="feat-circle" aria-hidden="true"></span>
+    {
+      foto ? (
+        <Picture
+          src={foto}
+          formats={['avif', 'webp']}
+          widths={[280, 420, 560, 760]}
+          sizes="(max-width: 640px) 70vw, (max-width: 1024px) 40vw, 300px"
+          alt={`Empaque de ${p.nombre} Sagia Foods`}
+        />
+      ) : (
+        <span class="feat-mark" aria-hidden="true">{p.nombre}</span>
+      )
+    }
+  </div>
+  <div class="feat-body">
+    <span class="feat-cat">{p.categoria}</span>
+    <h3><a href={urlDe(p.slug)} class="card-link">{p.nombre}</a></h3>
+    {p.linea && <p class="feat-line">{p.linea}</p>}
+    {!compacta && <p class="feat-desc">{p.descripcion}</p>}
+    {
+      !compacta && (
+        <ul class="feat-features">
+          {p.caracteristicas.map((c) => (
+            <li>{c}</li>
+          ))}
+        </ul>
+      )
+    }
+    <span class="card-more" aria-hidden="true">Ver producto →</span>
+  </div>
+</li>

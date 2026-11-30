@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductoCard from '../../components/ProductoCard.astro';
+import DeliveryCta from '../../components/DeliveryCta.astro';
+import { productos, urlDe, type Categoria } from '../../data/productos';
+import { site } from '../../data/site';
+
+const categorias: { nombre: Categoria; intro: string }[] = [
+  { nombre: 'Hojas verdes', intro: 'Espinaca y lechugas frescas, seleccionadas y empacadas.' },
+  { nombre: 'Ensaladas', intro: 'Mezclas de hojas lavadas y cortadas, listas para servir.' },
+  { nombre: 'Hortalizas', intro: 'Bastones de apio, zanahoria, tomate cherry, pepino y papa.' },
+];
+
+const url = new URL('/productos/', site.url).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Productos Sagia Foods',
+    url,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: productos.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: new URL(urlDe(p.slug), site.url).href,
+        name: p.nombre,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Productos', item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Productos: verduras, hortalizas y ensaladas | Sagia Foods"
+  description="Catálogo Sagia Foods: espinaca, lechugas, ensaladas listas, bastones de apio, zanahoria, tomate cherry, pepino y papa. Frescos, lavados y con delivery en Lima."
+  schema={schema}
+>
+  <Breadcrumbs items={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Productos' }]} />
+
+  <section class="page-hero">
+    <div class="container" data-reveal>
+      <p class="eyebrow">Catálogo</p>
+      <h1>Verduras, hortalizas y ensaladas <span class="marca">frescas</span></h1>
+      <p class="section-lead">
+        Todos los productos Sagia Foods: seleccionados, lavados y empacados en Lima, con delivery a
+        domicilio en Lima y alrededores.
+      </p>
+    </div>
+  </section>
+
+  {
+    categorias.map((cat) => {
+      const lista = productos.filter((p) => p.categoria === cat.nombre);
+      return (
+        <section class="section categoria" aria-labelledby={`cat-${cat.nombre}`}>
+          <div class="container">
+            <header class="section-head" data-reveal>
+              <h2 id={`cat-${cat.nombre}`}>{cat.nombre}</h2>
+              <p class="section-lead">{cat.intro}</p>
+            </header>
+            <ul class="feat-grid">
+              {lista.map((p, i) => (
+                <ProductoCard producto={p} index={i} />
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <DeliveryCta />
+</BaseLayout>

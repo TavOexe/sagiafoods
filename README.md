@@ -54,10 +54,31 @@ Para que envíe directo (recomendado: [Web3Forms](https://web3forms.com) o [Form
    - `PUBLIC_FORM_ENDPOINT` — Web3Forms: `https://api.web3forms.com/submit` · Formspree: `https://formspree.io/f/<id>`
    - `PUBLIC_FORM_ACCESS_KEY` — solo Web3Forms (es una clave pública, se puede ver en la web).
 
-### SEO (pasos manuales recomendados)
+### Páginas
 
-- Registra `https://sagiafoods.pe` en [Google Search Console](https://search.google.com/search-console) y envía `https://sagiafoods.pe/sitemap-index.xml`.
-- Crea o reclama el perfil de empresa en [Google Business Profile](https://business.google.com) con la misma dirección y teléfono que la web.
+| URL | Para qué búsquedas |
+| --- | --- |
+| `/` | "Sagia Foods", "verduras con delivery en Lima" |
+| `/productos/` | "verduras", "hortalizas", "ensaladas" |
+| `/productos/<slug>/` | una por producto: "espinaca fresca", "bastones de apio", "zanahoria"… |
+| `/delivery-de-verduras-lima/` | "delivery de verduras", "verduras a domicilio Lima" |
+
+Cada página tiene su título, descripción, un solo H1, canonical, migas de pan y datos estructurados
+(schema.org: `LocalBusiness`, `WebSite`, `Product`, `Service`, `FAQPage`, `BreadcrumbList`). El sitemap
+(`/sitemap-index.xml`) se genera solo con todas las páginas. Los textos de cada producto (incluida su
+descripción para Google, `meta`) están en `src/data/productos.ts`; las preguntas frecuentes en `src/data/faq.ts`.
+
+### SEO: pasos que tienes que hacer tú (los de mayor impacto)
+
+1. **Google Search Console** (<https://search.google.com/search-console>): agrega la propiedad
+   `https://sagiafoods.pe`. Elige verificar con "Etiqueta HTML", copia el valor de `content="..."` y pégalo en
+   `googleSiteVerification` de `src/data/site.ts` (o verifica por DNS en tu proveedor del dominio). Luego, en
+   *Sitemaps*, envía `sitemap-index.xml` y usa *Inspección de URLs → Solicitar indexación* para la portada.
+2. **Perfil de Empresa en Google** (<https://business.google.com>): crea o reclama "Sagia Foods" con la misma
+   dirección, teléfono y web. Es lo que más ayuda para búsquedas locales como "verduras a domicilio".
+3. **Redes sociales**: agrega los enlaces reales en `social` de `src/data/site.ts` y pon el link a
+   `https://sagiafoods.pe` en la biografía de cada red.
+4. **WhatsApp**: confirma que `whatsapp` en `src/data/site.ts` es el número correcto (o déjalo vacío).
 
 ## Despliegue
 

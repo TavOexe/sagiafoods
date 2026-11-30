@@ -1,0 +1,30 @@
+---
+import { faq } from '../data/faq';
+
+interface Props {
+  titulo?: string;
+}
+const { titulo = 'Preguntas frecuentes' } = Astro.props;
+---
+
+<section id="preguntas" class="section">
+  <div class="container faq-wrap">
+    <header class="section-head center" data-reveal>
+      <p class="eyebrow">Ayuda</p>
+      <h2>{titulo}</h2>
+    </header>
+    <div class="faq">
+      {
+        faq.map((f, i) => (
+          <details class="faq-item" data-reveal style={`--i: ${i % 3}`} open={i === 0}>
+            <summary>
+              <h3>{f.pregunta}</h3>
+              <span class="faq-icon" aria-hidden="true" />
+            </summary>
+            <p>{f.respuesta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,57 +1,24 @@
 ---
-import { Picture } from 'astro:assets';
-import { productos, fotoDe } from '../data/productos';
+import ProductoCard from './ProductoCard.astro';
+import { productos, fotoDe, urlDe } from '../data/productos';
 
-const conFoto = productos.map((p) => ({ ...p, foto: fotoDe(p.slug) }));
-const destacados = conFoto.filter((p) => p.foto);
-const otros = conFoto.filter((p) => !p.foto);
+const destacados = productos.filter((p) => fotoDe(p.slug));
+const otros = productos.filter((p) => !fotoDe(p.slug));
 ---
 
 <section id="productos" class="section">
   <div class="container">
     <header class="section-head center" data-reveal>
       <p class="eyebrow">Nuestros productos</p>
-      <h2>Frescos, limpios y <span class="marca">listos para servir</span></h2>
+      <h2>Verduras frescas, limpias y <span class="marca">listas para servir</span></h2>
       <p class="section-lead">
-        Cultivados en el Valle de Lurín con agua de fuente propia, libres de pesticidas y empacados en
+        Espinaca, lechugas, ensaladas listas y hortalizas del Valle de Lurín, lavadas y empacadas en
         envases reciclables.
       </p>
     </header>
 
     <ul class="feat-grid">
-      {
-        destacados.map((p, i) => (
-          <li
-            class:list={['feat-card', `tinta-${p.tinta}`, i % 2 === 0 ? 'desde-izquierda' : 'desde-derecha']}
-            style={`--c: ${p.color}; --i: ${i % 3}`}
-            data-reveal
-          >
-            <div class="feat-media">
-              <span class="feat-circle" aria-hidden="true" />
-              {p.foto && (
-                <Picture
-                  src={p.foto}
-                  formats={['avif', 'webp']}
-                  widths={[280, 420, 560, 760]}
-                  sizes="(max-width: 640px) 70vw, (max-width: 1024px) 40vw, 300px"
-                  alt={`Empaque de ${p.nombre} SagiaFoods`}
-                />
-              )}
-            </div>
-            <div class="feat-body">
-              <span class="feat-cat">{p.categoria}</span>
-              <h3>{p.nombre}</h3>
-              <p class="feat-line">{p.linea}</p>
-              <p class="feat-desc">{p.descripcion}</p>
-              <ul class="feat-features">
-                {p.caracteristicas.map((c) => (
-                  <li>{c}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))
-      }
+      {destacados.map((p, i) => <ProductoCard producto={p} index={i} />)}
     </ul>
 
     {
@@ -66,13 +33,21 @@ const otros = conFoto.filter((p) => !p.foto);
                 data-reveal
               >
                 <span class="feat-cat">{p.categoria}</span>
-                <strong>{p.nombre}</strong>
-                <span class="mas-line">{p.linea}</span>
+                <a href={urlDe(p.slug)} class="card-link">
+                  <strong>{p.nombre}</strong>
+                </a>
+                {p.linea && <span class="mas-line">{p.linea}</span>}
               </li>
             ))}
           </ul>
         </div>
       )
     }
+
+    <p class="center-cta" data-reveal>
+      <a href="/productos/" class="btn btn-red">
+        Ver todos los productos <span class="flecha" aria-hidden="true">→</span>
+      </a>
+    </p>
   </div>
 </section>

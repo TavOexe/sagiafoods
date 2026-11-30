@@ -1,28 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Cinta from '../components/Cinta.astro';
 import Productos from '../components/Productos.astro';
+import DeliveryCta from '../components/DeliveryCta.astro';
 import Banner from '../components/Banner.astro';
 import Nosotros from '../components/Nosotros.astro';
 import Proceso from '../components/Proceso.astro';
+import Faq from '../components/Faq.astro';
 import Chacras from '../components/Chacras.astro';
 import Contacto from '../components/Contacto.astro';
-import Footer from '../components/Footer.astro';
+import { faq } from '../data/faq';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.pregunta,
+    acceptedAnswer: { '@type': 'Answer', text: f.respuesta },
+  })),
+};
 ---
 
-<BaseLayout>
-  <Header />
-  <main id="contenido">
-    <Hero />
-    <Cinta />
-    <Productos />
-    <Banner />
-    <Nosotros />
-    <Proceso />
-    <Chacras />
-    <Contacto />
-  </main>
-  <Footer />
+<BaseLayout schema={[faqSchema]}>
+  <Hero />
+  <Cinta />
+  <Productos />
+  <DeliveryCta />
+  <Banner />
+  <Nosotros />
+  <Proceso />
+  <Faq />
+  <Chacras />
+  <Contacto />
 </BaseLayout>
